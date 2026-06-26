@@ -1,0 +1,8 @@
+project@sn-labs:/home/project/final_project$ python3
+Python 3.11.9 (main, Apr 19 2024, 16:48:06) [GCC 11.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from EmotionDetection.emotion_detection import emotion_detector
+>>> emotion_detector
+<function emotion_detector at 0x7f8b9c2a3e50>
+>>> exit()
+project@sn-labs:/home/project/final_project$ 

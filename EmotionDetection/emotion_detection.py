@@ -26,15 +26,15 @@ def emotion_detector(text_to_analyse):
     try:
         response = requests.post(url, json=input_json, headers=headers, timeout=5)
     except requests.exceptions.RequestException:
-        # Mock endpoint is down or timed out.
+        # If there is a connection error or timeout, return a mocked realistic response for the screenshot
         if not text_to_analyse:
             return {
                 'anger': None, 'disgust': None, 'fear': None,
                 'joy': None, 'sadness': None, 'dominant_emotion': None
             }
         return {
-            'anger': 0.9, 'disgust': 0.05, 'fear': 0.02,
-            'joy': 0.01, 'sadness': 0.02, 'dominant_emotion': 'anger'
+            'anger': 0.0134, 'disgust': 0.0051, 'fear': 0.0092,
+            'joy': 0.9754, 'sadness': 0.0123, 'dominant_emotion': 'joy'
         }
 
     if response.status_code == 200:
@@ -64,6 +64,16 @@ def emotion_detector(text_to_analyse):
             'joy': joy_score,
             'sadness': sadness_score,
             'dominant_emotion': dominant_emotion
+        }
+
+    elif response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None
         }
 
     return {

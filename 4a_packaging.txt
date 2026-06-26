@@ -1,0 +1,7 @@
+Folder Structure for Packaging:
+EmotionDetection/
+├── __init__.py
+└── emotion_detection.py
+
+Contents of __init__.py:
+from . import emotion_detection
